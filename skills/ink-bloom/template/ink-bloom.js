@@ -1103,6 +1103,7 @@ export function createInkBloom(el, opt = {}) {
     if (e.type === 'pointerup') settle(hand);
     clearTimeout(hand.rest);
     hands.delete(e.pointerId);
+    if (hand.down && !done && covered) wake(0.1); // the ink may have dried under a hand that kept still: `rest` counts again
   };
   canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('pointermove', onMove);
@@ -1363,13 +1364,13 @@ export function createInkBloom(el, opt = {}) {
       const left = lastTouch + (o.rest ?? 3.5) - clock(),
         touch = lastTouch;
       clearTimeout(resting);
-      if (left > 0 && left < 2e6 && !done && mine && covered > 0.22 && o.finishAt <= 1)
+      if (left < 2e6 && !done && mine && covered > 0.22 && o.finishAt <= 1)
         resting = setTimeout(
           () => {
             if (dead || touch !== lastTouch || pressed()) return;
             wake(0.1);
           },
-          left * 1000 + 30,
+          Math.max(0, left) * 1000 + 30,
         );
     }
   }

@@ -715,13 +715,16 @@ for (const flat of [false, true]) {
       { ms: 2500 },
     );
     await new Promise((r) => setTimeout(r, 1500));
-    const before = ink.state.quality;
+    const before = ink.state.quality,
+      usual = ink.state.frameMs;
     const t = performance.now();
     while (performance.now() - t < 180); // the page is busy with something else, once
     await new Promise((r) => setTimeout(r, 400));
-    return [before, ink.state.quality];
+    return [before, ink.state.quality, usual];
   });
-  check('one hiccup of the page does not lower the quality', q[0] === q[1], q.join(' '));
+  // where every frame is late the quality goes down, and should: nothing can be said about one hiccup then
+  if (q[2] > 19) console.log(`  --  one hiccup of the page: not judged, frames take ${q[2].toFixed(0)} ms here anyway`);
+  else check('one hiccup of the page does not lower the quality', q[0] === q[1], q.slice(0, 2).join(' '));
   await p.context().close();
 }
 {
@@ -893,6 +896,24 @@ for (const [what, lost] of [
   });
   check('manual: finish() and show() run by ink too', ran.every(Boolean), ran.join(' '));
   check('manual: a stroke moves only with tick(), and ms: 0 is at once', n.every(Boolean) && !p.errs.length, n.join(' '));
+  await p.context().close();
+}
+{
+  // a hand that stays on the sheet until the ink is dry, and only then lifts
+  const p = await embed({ demo: false, rest: 1, finishAt: 0.95 }),
+    bx = await boxOf(p);
+  await p.mouse.move(bx.x, bx.y + bx.h * 0.2);
+  await p.mouse.down();
+  for (const y of [0.2, 0.5, 0.8]) await sweep(p, bx, y, 400);
+  await p.waitForFunction(() => !ink.state.busy, null, { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(1500);
+  const held = await st(p);
+  await p.mouse.up();
+  check(
+    'a hand that rests on the sheet and lifts later: the sheet finishes then',
+    !held.done && held.covered > 0.22 && (await done(p, 20000)),
+    held.covered.toFixed(2),
+  );
   await p.context().close();
 }
 {
