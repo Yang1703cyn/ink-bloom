@@ -225,9 +225,10 @@ const changed = (a, b) => {
   const n = Math.ceil(d.length / 25); // a small boat on a large empty sheet is a change too
   return d.slice(0, n).reduce((x, y) => x + y, 0) / n;
 };
-const sweep = async (p, box, y, ms = 900, right = true) => {
+const sweep = async (p, box, y, ms = 900, right = true, enough = () => false) => {
   const n = 24;
   for (let i = 0; i <= n; i++) {
+    if (await enough()) return;
     const k = right ? i / n : 1 - i / n;
     await p.mouse.move(box.x + box.w * (0.08 + 0.84 * k), box.y + box.h * (y + 0.05 * Math.sin(k * 6)));
     await p.waitForTimeout(ms / n);
@@ -265,6 +266,7 @@ for (const [name, o, w] of [
   note[name + 'KB'] = Math.round(p.bytes / 1024);
   check(`${name}: first load under 1.6 MB`, p.bytes < 1.6e6, note[name + 'KB'] + ' KB');
   const bx = await boxOf(p);
+  await p.evaluate(() => void ink.on('flood', () => (window.flooded = true)));
   await p.mouse.move(bx.x, bx.y + bx.h * 0.3);
   await p.mouse.down();
   await sweep(p, bx, 0.28);
@@ -273,9 +275,11 @@ for (const [name, o, w] of [
   shots.push(await shot(p));
   const part = await mean(p);
   check(`${name}: a stroke changes the sheet`, diff(m0, part) > 1.5, diff(m0, part).toFixed(1));
-  await sweep(p, bx, 0.55, 900, false);
+  // the hand lifts when the ink goes on by itself: on a slow computer a third stroke would already begin the next painting
+  const runs = () => p.evaluate(() => !!window.flooded);
+  await sweep(p, bx, 0.55, 900, false, runs);
   shots.push(await shot(p));
-  await sweep(p, bx, 0.8, 700);
+  await sweep(p, bx, 0.8, 700, true, runs);
   await p.mouse.up();
   shots.push(await shot(p));
   const ok = await done(p);
