@@ -718,16 +718,27 @@ for (const flat of [false, true]) {
       ],
       { ms: 2500 },
     );
-    await new Promise((r) => setTimeout(r, 1500));
+    const gaps = [];
+    await new Promise((r) => {
+      const t0 = performance.now();
+      let last = t0;
+      requestAnimationFrame(function count() {
+        const t = performance.now();
+        gaps.push(Math.min(t - last, 34));
+        last = t;
+        if (t - t0 < 1500) requestAnimationFrame(count);
+        else r();
+      });
+    });
     const before = ink.state.quality,
-      usual = ink.state.frameMs;
+      usual = gaps.reduce((a, b) => a + b, 0) / gaps.length;
     const t = performance.now();
     while (performance.now() - t < 180); // the page is busy with something else, once
     await new Promise((r) => setTimeout(r, 400));
     return [before, ink.state.quality, usual];
   });
   // where every frame is late the quality goes down, and should: nothing can be said about one hiccup then
-  if (q[2] > 19) console.log(`  --  one hiccup of the page: not judged, frames take ${q[2].toFixed(0)} ms here anyway`);
+  if (q[2] > 18) console.log(`  --  one hiccup of the page: not judged, frames take ${q[2].toFixed(0)} ms here anyway`);
   else check('one hiccup of the page does not lower the quality', q[0] === q[1], q.slice(0, 2).join(' '));
   await p.context().close();
 }
