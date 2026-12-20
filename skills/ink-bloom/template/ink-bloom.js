@@ -1065,7 +1065,12 @@ export function createInkBloom(el, opt = {}) {
     if (hand.start) {
       const [x, y] = at(e),
         [dx, dy] = [Math.abs(x - hand.start[0]), Math.abs(y - hand.start[1])];
-      if (dx + dy < 0.012 || (dy > dx && dy < 0.09)) return; // the browser takes it now if it is a scroll
+      if (dx + dy < 0.012) return;
+      if (dy > dx) {
+        // up or down: if it is a scroll the browser takes it now, but a busy page hears of that late
+        clearTimeout(hand.rest);
+        if (dy < 0.09 || e.timeStamp - hand.time < 250) return;
+      }
       settle(hand);
     }
     const { down } = hand,

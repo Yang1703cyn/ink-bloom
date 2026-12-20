@@ -799,6 +799,21 @@ if (!safari) {
     await p.waitForTimeout(300);
     return (await st(p)).covered;
   };
+  // the same on a busy page, where the word that it is a scroll comes late
+  const late = await p.evaluate(async () => {
+    const send = (type, y) =>
+      ink.canvas.dispatchEvent(
+        new PointerEvent(type, { pointerId: 77, pointerType: 'touch', clientX: 200, clientY: y, bubbles: true }),
+      );
+    send('pointerdown', 450);
+    send('pointermove', 425);
+    send('pointermove', 300);
+    await new Promise((r) => setTimeout(r, 300));
+    send('pointercancel', 300);
+    await new Promise((r) => setTimeout(r, 100));
+    return ink.state.covered;
+  });
+  check('a scroll that a busy page hears of late leaves no mark either', late === 0, late.toFixed(2));
   const past = await go(200, 520, 205, 180),
     moved = await p.evaluate(() => scrollY);
   await p.evaluate(() => scrollTo(0, 0));
