@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "width": 2048,
+ "height": 1365,
+ "paper": "#f3ecdd",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "alt": "A pink lotus in full bloom",
+ "title": "",
+ "tiers": [
+  "sm",
+  "lg"
+ ],
+ "photo": "photo.webp",
+ "paintings": [
+  {
+   "id": "gongbi",
+   "name": "工笔",
+   "title": "Fine line",
+   "file": "gongbi.webp",
+   "ground": "#f1eae2"
+  },
+  {
+   "id": "mogu",
+   "name": "没骨",
+   "title": "Boneless colour",
+   "file": "mogu.webp",
+   "ground": "#f2f2f2"
+  }
+ ],
+ "seal": {
+  "file": "seal.png",
+  "ratio": 1.758,
+  "x": 0.168,
+  "y": 0.88,
+  "size": 0.05,
+  "spots": [
+   [
+    0.196,
+    0.86
+   ],
+   [
+    0.5,
+    0.14
+   ],
+   [
+    0.12,
+    0.74
+   ],
+   [
+    0.424,
+    0.14
+   ],
+   [
+    0.88,
+    0.14
+   ],
+   [
+    0.576,
+    0.14
+   ],
+   [
+    0.272,
+    0.86
+   ],
+   [
+    0.348,
+    0.86
+   ],
+   [
+    0.804,
+    0.14
+   ],
+   [
+    0.652,
+    0.14
+   ],
+   [
+    0.728,
+    0.14
+   ]
+  ]
+ }
+}

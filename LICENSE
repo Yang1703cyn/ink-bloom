@@ -1,0 +1,30 @@
+MIT License
+
+Copyright (c) 2026 Yang1703cyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+Third-party, none of it bundled; the first two are downloaded when you use the klein engine:
+- FLUX.2 klein 4B by Black Forest Labs, in the 6-bit version of mflux-community
+  Apache License 2.0 - https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+- mflux, MIT License - https://github.com/filipstrand/mflux
+- U2-Net (u2netp), Apache License 2.0 - https://github.com/xuebinqin/U-2-Net ; downloaded for photos painted by the
+  built-in painter, from the releases of https://github.com/danielgatis/rembg
+Example photos in examples/photos and docs/: CC0 1.0 or public domain, see examples/photos/CREDITS.md

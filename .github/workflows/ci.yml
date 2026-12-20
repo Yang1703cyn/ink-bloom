@@ -1,0 +1,43 @@
+name: ci
+on:
+  push: { branches: [main], paths-ignore: ['docs/**', '**.md'] }
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { photo: hallstatt, how: "--styles ink,qianjiang,qinglu" }
+          - { photo: lotus, how: "--styles gongbi,mogu --closeup" }
+          - { photo: cat, how: "--styles ink,gongbi --closeup" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --check skills/ink-bloom/template/ink-bloom.js && node --check skills/ink-bloom/scripts/verify.mjs
+      - run: uvx ruff check --select F,E9,B --ignore B904,B905,B008 skills/ink-bloom/scripts
+      - name: skill and plugin metadata parse
+        run: |
+          uv run --quiet --with pyyaml python -c "import yaml; d = yaml.safe_load(open('skills/ink-bloom/SKILL.md').read().split('---')[1]); assert d['name'] == 'ink-bloom' and len(d['description']) <= 1024"
+          node -e "for (const f of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) JSON.parse(require('fs').readFileSync(f))"
+      # runners have no GPU, so the built-in painter is used; the model is tested by hand on Apple silicon
+      - name: build (bad input must fail cleanly)
+        run: |
+          uv run skills/ink-bloom/scripts/build.py "examples/photos/${{ matrix.photo }}.jpg" -o "out/${{ matrix.photo }}" --engine brush ${{ matrix.how }}
+          if uv run skills/ink-bloom/scripts/build.py README.md -o out/bad 2> err.txt; then echo "bad input was accepted"; exit 1; fi
+          grep -q "cannot read" err.txt
+          mkdir -p out/taken && echo mine > out/taken/index.html
+          if uv run skills/ink-bloom/scripts/build.py examples/photos/cat.jpg -o out/taken --engine brush 2> err.txt; then echo "a taken folder was accepted"; exit 1; fi
+          grep -q "Nothing was changed" err.txt && grep -qx mine out/taken/index.html
+          mkdir -p out/mine && echo mine > out/mine/sm-ink.webp
+          if uv run skills/ink-bloom/scripts/build.py examples/photos/cat.jpg -o out/mine --styles ink --engine brush 2> err.txt; then echo "a file was overwritten"; exit 1; fi
+          grep -qx mine out/mine/sm-ink.webp
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node skills/ink-bloom/scripts/verify.mjs "out/${{ matrix.photo }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "verify-${{ matrix.photo }}", path: out/*/verify/*.jpg }

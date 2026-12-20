@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f3ecdd" />
+    <title>Ink Bloom 墨晕</title>
+    <meta name="description" content="Pass your hand over a photo. Ink bleeds into it and leaves a Chinese painting." />
+    <meta property="og:title" content="Ink Bloom 墨晕" />
+    <meta property="og:description" content="Pass your hand over a photo. Ink bleeds into it and leaves a Chinese painting." />
+    <meta property="og:image" content="https://yang1703cyn.github.io/ink-bloom/media/social.jpg" />
+    <style>
+      :root {
+        --ink: #2a2622;
+        --paper: #f3ecdd;
+        --red: #b4281e;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      body {
+        font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, Georgia, serif;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
+      }
+      .name {
+        position: fixed;
+        left: clamp(18px, 3vw, 52px);
+        top: clamp(18px, 4.6vh, 46px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+        transition: opacity 1s;
+      }
+      .name h1 {
+        margin: 0;
+        font-weight: 400;
+        font-size: clamp(30px, 3.5vw, 54px);
+        line-height: 1.08;
+        writing-mode: vertical-rl;
+        letter-spacing: 0.08em;
+      }
+      .name span {
+        font:
+          italic 400 15px/1.3 Georgia,
+          serif;
+        opacity: 0.7;
+        writing-mode: vertical-rl;
+        letter-spacing: 0.04em;
+      }
+      .links {
+        position: fixed;
+        right: clamp(18px, 3vw, 52px);
+        top: clamp(18px, 4.6vh, 46px);
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+      }
+      .links a,
+      .links button {
+        padding: 8px 0;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.3s;
+      }
+      .links a:hover,
+      .links button:hover {
+        border-color: var(--red);
+      }
+      .foot {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: max(2.2vh, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(14px, 2.6vw, 40px);
+        flex-wrap: wrap;
+        pointer-events: none;
+      }
+      .foot > div {
+        display: flex;
+        align-items: center;
+        pointer-events: auto;
+      }
+      #photos {
+        gap: 8px;
+      }
+      #photos button {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        opacity: 0.62;
+        transition:
+          opacity 0.3s,
+          box-shadow 0.3s;
+      }
+      #photos img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #photos button[aria-pressed='true'] {
+        opacity: 1;
+        box-shadow:
+          0 0 0 2px var(--paper),
+          0 0 0 3.5px var(--red);
+      }
+      #photos button:hover {
+        opacity: 1;
+      }
+      #bar button {
+        font-size: 17px;
+        line-height: 1;
+        letter-spacing: 0.12em;
+        padding: 14px 9px;
+        min-height: 44px;
+        opacity: 0.74;
+        position: relative;
+        transition: opacity 0.3s;
+        white-space: nowrap;
+      }
+      #bar button::after {
+        content: '';
+        position: absolute;
+        left: 9px;
+        right: calc(9px + 0.12em);
+        bottom: 7px;
+        height: 2px;
+        background: var(--red);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      #bar button[aria-pressed='true'] {
+        opacity: 1;
+      }
+      #bar button[aria-pressed='true']::after {
+        transform: none;
+      }
+      #bar button:hover {
+        opacity: 0.85;
+      }
+      @media (max-width: 440px) {
+        #photos {
+          gap: 6px;
+        }
+        #photos button {
+          width: min(40px, calc((100vw - 78px) / 8));
+          height: auto;
+          aspect-ratio: 1;
+        }
+      }
+      @media (max-width: 760px) {
+        .name {
+          flex-direction: row-reverse;
+          align-items: flex-start;
+        }
+        .foot {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .name span {
+          display: none;
+        }
+      }
+      @media (max-height: 520px) {
+        .name span {
+          display: none;
+        }
+        .name h1 {
+          margin: 0;
+          font-size: 28px;
+        }
+        .links {
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div class="name">
+      <h1 lang="zh">墨晕</h1>
+      <span id="sub">Pass your hand over the photo</span>
+    </div>
+    <nav class="links"><a href="https://github.com/Yang1703cyn/ink-bloom">GitHub</a><button id="save">Save picture</button></nav>
+    <footer class="foot">
+      <div id="photos" role="group" aria-label="Photos"></div>
+      <div id="bar" role="group" aria-label="Painting styles"></div>
+    </footer>
+    <script type="module">
+      import { createInkBloom } from './ink-bloom.js';
+      const zh = (navigator.language || '').startsWith('zh'),
+        $ = (i) => document.getElementById(i);
+      const P = [
+        ['hallstatt', 'Hallstatt, Austria', '奥地利 哈尔施塔特'],
+        ['lijiang', 'Li River, Guilin', '桂林 漓江'],
+        ['boat', 'A fisherman in his boat', '船上的渔人'],
+        ['champlain', 'Old Québec at night', '魁北克老城夜景'],
+        ['lotus', 'Lotus', '荷花'],
+        ['crane', 'Red-crowned crane', '丹顶鹤'],
+        ['huangshan', 'Huangshan', '黄山'],
+        ['cat', 'Kitten', '小猫'],
+      ];
+      if (zh) {
+        document.documentElement.lang = 'zh-CN';
+        $('sub').textContent = '手划过照片，墨就晕开';
+        $('save').textContent = '存下这张画';
+      }
+      let ink,
+        btn = {},
+        n = 0;
+      const mark = (id) => {
+        for (const k in btn) btn[k].setAttribute('aria-pressed', k === id);
+      };
+      async function open(id) {
+        const me = ++n;
+        ink?.destroy();
+        for (const b of $('photos').children) b.setAttribute('aria-pressed', b.dataset.id === id);
+        $('bar').textContent = '';
+        btn = {};
+        ink = window.ink = createInkBloom($('stage'), {
+          src: id,
+          margin: innerHeight < 520 ? [0.12, 0.2] : innerWidth < 760 ? [0.045, 0.16] : [0.1, 0.1],
+        });
+        const me2 = ink;
+        await ink.ready;
+        if (me !== n) return;
+        const add = (k, t, f) => {
+          const b = document.createElement('button');
+          b.textContent = t;
+          b.onclick = f;
+          $('bar').append(b);
+          btn[k] = b;
+        };
+        const go = (id) => {
+          mark(id);
+          me2.show(id).catch(() => me2 === ink && mark(me2.state.done ? me2.state.to : me2.state.from));
+        };
+        add('photo', zh ? '照片' : 'Photo', () => {
+          go('photo');
+        });
+        for (const s of me2.styles)
+          add(s.id, zh ? s.name : s.title, () => {
+            go(s.id);
+          });
+        mark('photo');
+        me2.on('flood', () => mark(me2.state.to));
+        me2.on('complete', (e) => mark(e.id));
+        history.replaceState(null, '', '#' + id);
+      }
+      for (const [id, en, cn] of P) {
+        const b = document.createElement('button');
+        b.dataset.id = id;
+        b.title = zh ? cn : en;
+        b.setAttribute('aria-label', b.title);
+        b.innerHTML = `<img src="${id}/thumb.webp" alt="" width="44" height="44">`;
+        b.onclick = () => open(id);
+        $('photos').append(b);
+      }
+      $('save').onclick = async () => {
+        const b = await ink.toBlob('image/png');
+        if (!b) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = 'ink-bloom.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      };
+      const wanted = () => (P.some((p) => '#' + p[0] === location.hash) ? location.hash.slice(1) : 'hallstatt');
+      addEventListener('hashchange', () => open(wanted()));
+      open(wanted());
+    </script>
+  </body>
+</html>

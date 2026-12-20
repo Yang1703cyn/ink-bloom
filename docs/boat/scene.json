@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "width": 1536,
+ "height": 2048,
+ "paper": "#f3ecdd",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "alt": "A fisherman sitting in a long wooden boat, seen from above",
+ "title": "",
+ "tiers": [
+  "sm",
+  "lg"
+ ],
+ "photo": "photo.webp",
+ "paintings": [
+  {
+   "id": "ink",
+   "name": "水墨",
+   "title": "Ink wash",
+   "file": "ink.webp",
+   "ground": "#f2f2f2"
+  },
+  {
+   "id": "qianjiang",
+   "name": "浅绛",
+   "title": "Ink and light colour",
+   "file": "qianjiang.webp",
+   "ground": "#f2f2f2"
+  }
+ ],
+ "seal": {
+  "file": "seal.png",
+  "ratio": 1.758,
+  "x": 0.085,
+  "y": 0.792,
+  "size": 0.075,
+  "spots": [
+   [
+    0.88,
+    0.35
+   ],
+   [
+    0.804,
+    0.23
+   ],
+   [
+    0.12,
+    0.14
+   ],
+   [
+    0.196,
+    0.14
+   ],
+   [
+    0.272,
+    0.14
+   ],
+   [
+    0.348,
+    0.14
+   ],
+   [
+    0.424,
+    0.14
+   ],
+   [
+    0.5,
+    0.14
+   ],
+   [
+    0.728,
+    0.14
+   ],
+   [
+    0.652,
+    0.32
+   ],
+   [
+    0.576,
+    0.14
+   ]
+  ]
+ }
+}

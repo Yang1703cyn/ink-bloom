@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "width": 2048,
+ "height": 1356,
+ "paper": "#f3ecdd",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "alt": "Granite slopes half buried in drifting fog",
+ "title": "",
+ "tiers": [
+  "sm",
+  "lg"
+ ],
+ "photo": "photo.webp",
+ "paintings": [
+  {
+   "id": "ink",
+   "name": "水墨",
+   "title": "Ink wash",
+   "file": "ink.webp",
+   "ground": "#f2f2f2"
+  },
+  {
+   "id": "qinglu",
+   "name": "青绿",
+   "title": "Blue and green",
+   "file": "qinglu.webp",
+   "ground": "#f2f2f2"
+  }
+ ],
+ "seal": {
+  "file": "seal.png",
+  "ratio": 1.758,
+  "x": 0.915,
+  "y": 0.208,
+  "size": 0.05,
+  "spots": [
+   [
+    0.5,
+    0.14
+   ],
+   [
+    0.576,
+    0.14
+   ],
+   [
+    0.652,
+    0.14
+   ],
+   [
+    0.88,
+    0.14
+   ],
+   [
+    0.728,
+    0.14
+   ],
+   [
+    0.804,
+    0.14
+   ],
+   [
+    0.424,
+    0.17
+   ],
+   [
+    0.348,
+    0.17
+   ],
+   [
+    0.196,
+    0.14
+   ],
+   [
+    0.272,
+    0.14
+   ],
+   [
+    0.12,
+    0.14
+   ]
+  ]
+ }
+}

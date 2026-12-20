@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3ecdd">
+<meta name="generator" content="ink-bloom">
+<title>{{title}}</title>
+<meta name="description" content="{{alt}}">
+<style>
+  :root { --ink: #2a2622; --paper: #f3ecdd; --red: #b4281e; }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; overscroll-behavior: none }
+  body { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none }
+  #stage { position: fixed; inset: 0 }
+  .bar { position: fixed; left: 0; right: 0; bottom: max(2.4vh, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: 0 clamp(6px, 2.4vw, 30px); flex-wrap: wrap; padding: 0 12px; pointer-events: none; transition: opacity .8s }
+  .bar button { pointer-events: auto; appearance: none; border: 0; background: none; font: inherit; color: inherit; font-size: 17px; line-height: 1; letter-spacing: .14em; padding: 14px 4px; min-width: 44px; min-height: 44px; white-space: nowrap; opacity: .74; cursor: pointer; position: relative; transition: opacity .3s }
+  .bar button::after { content: ""; position: absolute; left: 4px; right: calc(4px + .14em); bottom: 7px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2, .7, .2, 1) }
+  .bar button[aria-pressed=true] { opacity: 1 }
+  .bar button[aria-pressed=true]::after { transform: none }
+  .bar button:hover { opacity: .85 }
+  .bar button:focus-visible { outline: 2px solid var(--red); outline-offset: -4px }
+  .bar i { width: 1px; height: 16px; background: currentColor; opacity: .22 }
+  @media (max-width: 520px) { .bar button { letter-spacing: .06em; font-size: 16px } .bar button::after { right: calc(4px + .06em) } .bar i { display: none } }
+  h1 { position: fixed; top: max(3.2vh, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); letter-spacing: .22em; text-indent: .22em; pointer-events: none }
+  h1:empty { display: none }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<h1>{{caption}}</h1>
+<nav class="bar" id="bar" aria-label="Painting styles"></nav>
+<noscript><img src="sm-photo.webp" alt="{{alt}}" style="max-width:100%"></noscript>
+<script type="module">
+import { createInkBloom } from './ink-bloom.js';
+const q = new URLSearchParams(location.search), zh = (navigator.language || '').startsWith('zh');
+if (zh) document.documentElement.lang = 'zh-CN';
+const ink = window.ink = createInkBloom(document.getElementById('stage'), { src: '.', demo: q.get('demo') !== '0', manual: q.has('manual'), start: q.get('start') || 'photo', fit: q.get('fit') || 'paper' });
+const bar = document.getElementById('bar'), btn = {};
+const add = (id, text, label, f) => { const b = document.createElement('button'); b.textContent = text; b.setAttribute('aria-label', label); b.title = label; b.onclick = f; bar.append(b); return b; };
+const mark = (id) => { for (const k in btn) btn[k].setAttribute('aria-pressed', k === id); };
+const now = () => mark(ink.state.done ? ink.state.to : ink.state.from);
+const go = (id) => { mark(id); ink.show(id).catch(now); };  // a picture that does not load: the button goes back
+await ink.ready;
+btn.photo = add('photo', zh ? '照片' : 'Photo', zh ? '回到照片' : 'Back to the photo', () => go('photo'));
+for (const s of ink.styles) btn[s.id] = add(s.id, zh ? s.name : s.title, `${s.name} ${s.title}`, () => go(s.id));
+bar.append(document.createElement('i'));
+add('save', zh ? '存图' : 'Save', zh ? '保存这张画' : 'Save the picture', async () => { const b = await ink.toBlob('image/png'); if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ink-bloom.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+now();
+ink.on('flood', () => mark(ink.state.to)); ink.on('complete', (e) => mark(e.id));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "width": 2048,
+ "height": 1871,
+ "paper": "#f3ecdd",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "alt": "A narrow street in old Québec at night, with the Château Frontenac high above its end",
+ "title": "",
+ "tiers": [
+  "sm",
+  "lg"
+ ],
+ "photo": "photo.webp",
+ "paintings": [
+  {
+   "id": "ink",
+   "name": "水墨",
+   "title": "Ink wash",
+   "file": "ink.webp",
+   "ground": "#f2f2f2"
+  },
+  {
+   "id": "qianjiang",
+   "name": "浅绛",
+   "title": "Ink and light colour",
+   "file": "qianjiang.webp",
+   "ground": "#f2f2f2"
+  }
+ ],
+ "seal": {
+  "file": "seal.png",
+  "ratio": 1.758,
+  "x": 0.306,
+  "y": 0.12,
+  "size": 0.05,
+  "spots": [
+   [
+    0.348,
+    0.14
+   ],
+   [
+    0.272,
+    0.14
+   ],
+   [
+    0.196,
+    0.35
+   ],
+   [
+    0.12,
+    0.26
+   ],
+   [
+    0.576,
+    0.14
+   ],
+   [
+    0.728,
+    0.53
+   ],
+   [
+    0.804,
+    0.47
+   ],
+   [
+    0.5,
+    0.86
+   ],
+   [
+    0.424,
+    0.14
+   ],
+   [
+    0.88,
+    0.2
+   ],
+   [
+    0.652,
+    0.14
+   ]
+  ]
+ }
+}

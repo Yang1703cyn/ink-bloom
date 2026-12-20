@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+node_modules/
+*-ink/
+work/
+verify/
+check.jpg
+.DS_Store
+out/
+package.json
+package-lock.json
+.ruff_cache/

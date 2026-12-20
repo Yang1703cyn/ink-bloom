@@ -1,0 +1,8 @@
+{
+  "name": "ink-bloom",
+  "owner": { "name": "Yang1703cyn" },
+  "description": "Pass your hand over a photo and it bleeds into a Chinese painting",
+  "plugins": [
+    { "name": "ink-bloom", "source": "./", "description": "Photo in, Chinese paintings out, with real ink physics between the two." }
+  ]
+}

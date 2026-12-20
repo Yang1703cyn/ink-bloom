@@ -1,0 +1,9 @@
+{
+  "name": "ink-bloom",
+  "version": "1.0.0",
+  "description": "Pass your hand over a photo and ink bleeds into it, leaving a Chinese painting. One WebGL2 file, painted on your own machine.",
+  "author": { "name": "Yang1703cyn" },
+  "license": "MIT",
+  "repository": "https://github.com/Yang1703cyn/ink-bloom",
+  "keywords": ["photo", "chinese painting", "ink wash", "shuimo", "webgl", "fluid", "reveal", "水墨", "国画"]
+}

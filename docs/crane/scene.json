@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "width": 2000,
+ "height": 1500,
+ "paper": "#f3ecdd",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "alt": "A red-crowned crane standing on a grassy bank",
+ "title": "",
+ "tiers": [
+  "sm",
+  "lg"
+ ],
+ "photo": "photo.webp",
+ "paintings": [
+  {
+   "id": "gongbi",
+   "name": "工笔",
+   "title": "Fine line",
+   "file": "gongbi.webp",
+   "ground": "#f2f2f2"
+  },
+  {
+   "id": "ink",
+   "name": "水墨",
+   "title": "Ink wash",
+   "file": "ink.webp",
+   "ground": "#f2f2f2"
+  }
+ ],
+ "seal": {
+  "file": "seal.png",
+  "ratio": 1.758,
+  "x": 0.085,
+  "y": 0.208,
+  "size": 0.05,
+  "spots": [
+   [
+    0.12,
+    0.14
+   ],
+   [
+    0.196,
+    0.14
+   ],
+   [
+    0.272,
+    0.14
+   ],
+   [
+    0.348,
+    0.14
+   ],
+   [
+    0.424,
+    0.14
+   ],
+   [
+    0.5,
+    0.14
+   ],
+   [
+    0.576,
+    0.14
+   ],
+   [
+    0.652,
+    0.14
+   ],
+   [
+    0.728,
+    0.14
+   ],
+   [
+    0.804,
+    0.14
+   ],
+   [
+    0.88,
+    0.14
+   ]
+  ]
+ }
+}
