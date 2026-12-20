@@ -4,8 +4,9 @@ on:
   pull_request:
   workflow_dispatch:
 jobs:
-  build-and-verify:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -36,8 +37,25 @@ jobs:
           mkdir -p out/mine && echo mine > out/mine/sm-ink.webp
           if uv run skills/ink-bloom/scripts/build.py examples/photos/cat.jpg -o out/mine --styles ink --engine brush 2> err.txt; then echo "a file was overwritten"; exit 1; fi
           grep -qx mine out/mine/sm-ink.webp
-      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - uses: actions/upload-artifact@v4
+        with: { name: "built-${{ matrix.photo }}", path: "out/${{ matrix.photo }}" }
+  # the player is checked by the clock, as a person would use it. The Linux runners draw in software, about a frame a second; these have a GPU
+  verify:
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        photo: [hallstatt, lotus, cat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: "built-${{ matrix.photo }}", path: "out/${{ matrix.photo }}" }
+      - run: npm i --no-save playwright && npx playwright install chromium
       - run: node skills/ink-bloom/scripts/verify.mjs "out/${{ matrix.photo }}"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "verify-${{ matrix.photo }}", path: out/*/verify/*.jpg }
+        with: { name: "verify-${{ matrix.photo }}", path: "out/*/verify/*" }

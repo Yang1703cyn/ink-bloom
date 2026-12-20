@@ -239,6 +239,20 @@ const boxOf = (p) =>
     return { x: s.x + s.width * 0.12, y: s.y + s.height * 0.16, w: s.width * 0.76, h: s.height * 0.64 };
   });
 
+{
+  const p = await b.newPage();
+  const card = await p.evaluate(() => {
+    const g = document.createElement('canvas').getContext('webgl2'),
+      x = g?.getExtension('WEBGL_debug_renderer_info');
+    return g ? String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)) : 'no WebGL2';
+  });
+  console.log(` note  drawn by: ${card}`);
+  if (/swiftshader|llvmpipe|software|basic render/i.test(card))
+    console.log(
+      ' note  no GPU here: a frame takes about a second, so checks that go by the clock will fail. Run this on a computer with one.',
+    );
+  await p.close();
+}
 for (const [name, o, w] of [
   ['desktop', {}, 640],
   ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 260],
