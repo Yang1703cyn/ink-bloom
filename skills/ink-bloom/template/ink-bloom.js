@@ -912,7 +912,7 @@ export function createInkBloom(el, opt = {}) {
       segs.push({ a: [dx, dy, dx, dy], v: [0, 0], r: 0.005 + 0.013 * Math.random() ** 2, water: 1.1, ink: 1.2 * ink, dry: 0 });
     }
     pen = { x, y, r, way };
-    lastTouch = time;
+    lastTouch = clock();
     started = true;
     if (!ghost) mine = true;
     mark(p.x, p.y, x, y, r);
@@ -1159,6 +1159,8 @@ export function createInkBloom(el, opt = {}) {
     }
   }
 
+  // `rest` is in real seconds: on a slow device the ink runs slower, but a hand is not away for longer
+  const clock = () => (o.manual ? time : performance.now() / 1000);
   // ---------- one step of time
   function simulate(dt) {
     time += dt;
@@ -1188,7 +1190,7 @@ export function createInkBloom(el, opt = {}) {
       floodT += dt;
       wetFor = 3;
       if (floodT > 9 || (floodT > 2 && Math.floor(floodT * 4) !== Math.floor((floodT - dt) * 4) && allDone())) complete();
-    } else if (!done && mine && covered > 0.22 && time - lastTouch > (o.rest ?? 3.5) && o.finishAt <= 1 && !pressed())
+    } else if (!done && mine && covered > 0.22 && clock() - lastTouch > (o.rest ?? 3.5) && o.finishAt <= 1 && !pressed())
       startFlood();
     const n = Math.min(MAXSEG, segs.length),
       use = segs.splice(0, n),
@@ -1353,15 +1355,17 @@ export function createInkBloom(el, opt = {}) {
     else {
       if (dirty) draw();
       // everything stands still, but a sheet left half painted finishes itself after `rest`: no need to draw until then
-      const left = lastTouch + (o.rest ?? 3.5) - time,
+      const left = lastTouch + (o.rest ?? 3.5) - clock(),
         touch = lastTouch;
       clearTimeout(resting);
       if (left > 0 && left < 2e6 && !done && mine && covered > 0.22 && o.finishAt <= 1)
-        resting = setTimeout(() => {
-          if (dead || touch !== lastTouch || pressed()) return;
-          time += left + 0.01;
-          wake(0.1);
-        }, left * 1000);
+        resting = setTimeout(
+          () => {
+            if (dead || touch !== lastTouch || pressed()) return;
+            wake(0.1);
+          },
+          left * 1000 + 30,
+        );
     }
   }
   function layoutSoft() {
